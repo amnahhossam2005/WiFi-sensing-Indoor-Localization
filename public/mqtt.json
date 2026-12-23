@@ -1,0 +1,8 @@
+{
+  "source": "auto",
+  "topic": "twin/room1/events",
+  "localUrl": "ws://localhost:9001",
+  "hostedUrl": "",
+  "username": "",
+  "password": ""
+}

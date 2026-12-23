@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ESP32 to digital twin event",
+  "description": "One MQTT message on the topic twin/room1/events. The ESP32 publishes it as JSON text and the digital twin moves the matching avatar.",
+  "type": "object",
+  "required": ["id", "event"],
+  "properties": {
+    "id": {
+      "description": "Which person this is about. Use the same id for the same person in every message.",
+      "type": ["string", "integer"]
+    },
+    "event": {
+      "description": "What the person is doing now.",
+      "enum": ["enter", "walking", "sitting", "falling", "leave"]
+    },
+    "x": {
+      "description": "Position along the 5 m side of the room, in metres from the corner. Without x and y, the person stays where they are.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "y": {
+      "description": "Position along the 4 m side of the room, in metres from the same corner.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 4
+    }
+  },
+  "dependentRequired": { "x": ["y"], "y": ["x"] },
+  "examples": [
+    { "id": "p1", "event": "enter", "x": 0.5, "y": 2.0 },
+    { "id": "p1", "event": "walking", "x": 2.5, "y": 1.0 },
+    { "id": "p1", "event": "falling" }
+  ]
+}
